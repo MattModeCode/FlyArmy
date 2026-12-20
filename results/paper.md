@@ -1,6 +1,6 @@
 # How many bits describe a fruit fly’s wiring?
 
-**Abstract.** The shortest of 9 lossless descriptions of the FlyWire adult female brain took **148,512,368 bits** (9.84 bits per directed connection). It used 7,321,040 bits for fitted rules and 141,191,328 for the remaining detail. The file was 32.61% smaller than a uniform model. A related predictor reduced held-out log loss by 35.01%. Both results concern one reconstructed brain. They set an achievable size for this graph under a specified code, with no claim of a universal minimum.
+**Abstract.** The shortest of 9 lossless descriptions of the FlyWire adult female brain took **148,512,368 bits** (9.84 bits per directed connection). It used 7,321,040 bits for fitted rules and 141,191,328 for the remaining detail. The file was 32.61% smaller than a uniform model. Relative to uniform, predictive loss was 35.01% lower on hidden female pairs and **27.28% lower** on a male brain across 63 matching regions. Transfer used connectivity-informed cell matches [11] and no male refitting. The file sets an achievable size for the female graph. A shorter code could exist.
 
 ## What has to survive compression?
 
@@ -64,6 +64,67 @@ Degrees, region preferences, block counts and weight frequencies are refitted on
 
 <!-- page -->
 
+# Do the rules transfer to a male brain?
+
+**Given published cell labels, male prediction loss was 27.28% lower than for the female uniform baseline.** The frozen regional model cost 215.88 million bits compared with 296.85 million for uniform. Its loss was 5.46% lower than for the model with type and side. These scores measure prediction. No male graph file or model transmission cost is included.
+
+The test covered 20,785,421,412 possible directed pairs of distinct neurons in the shared brain territory. There were 20,232,960 observed connections carrying 93,882,741 synapses. Including the costs of absences, loss per observed connection was 14.67 bits for uniform and 10.67 for the regional model.
+
+![Male prediction loss for the uniform and coarse controls and each projected female model.](transfer.png)
+
+**Figure 3.** Lower is better. Below the dotted line, each step refines the female model while keeping the same correspondence between animals. The separate coarse control uses superclass and side alone. Every row uses the same female distribution for positive counts.
+
+## Which partners and how many contacts?
+
+Only the cost of predicting which pairs connect varies across models. The sum of regional-model rates was 17.43 million. Since 1 − exp(−rate) cannot exceed the rate, the expected number of connections fell at least 13.8% short of the observed count. I made no adjustment for male density.
+
+**Synapse counts.** In an exploratory check, I compared the shared female count distribution with the fixed distribution 1/[w(w+1)] for positive integer counts w. Loss with the female histogram was 0.52% lower (64.328 versus 64.665 million bits). The female distribution helped in 32 of 63 individual regions. The models make no pair-specific predictions about the strength of a connection once it exists.
+
+<!-- page -->
+
+# Where did the rules transfer?
+
+**Table 2.** Male prediction loss in millions of bits for the uniform and regional models. The first row is the primary test. The last restricts it to pairs with female matches at both ends. Each row is scored separately, including its own absent pairs.
+
+| Male panel | Pairs | Uniform | Region | Saving |
+| :--- | ---: | ---: | ---: | ---: |
+| All shared regions | 20,232,960 | 296.849 | 215.879 | 27.28% |
+| Optic regions | 12,033,469 | 184.336 | 127.335 | 30.92% |
+| Other brain regions | 8,220,387 | 132.360 | 92.928 | 29.79% |
+| Both endpoints matched | 17,170,124 | 252.151 | 171.181 | 32.11% |
+
+The 10 optic regions cover the accessory medulla, lamina, medulla, lobula and lobula plate on both sides. The other panel combines the remaining 53 shared brain labels. A pair can cross both panels. The union counts it once and sums its synapses, so neither pair counts nor prediction losses add across rows.
+
+![Reduction in male prediction loss for each shared region, with the two sides shown separately.](regions.png)
+
+**Figure 4.** Each point scores one named region across the same male neurons. Gains over uniform range from 15.49% (EPA_R) to 56.68% (NO). Lines join left and right labels. Region names follow the FlyWire release. These tests share cells, so they give no independent replication across animals.
+
+The regional model beat uniform in 63 of 63 regions and beat the type-and-side model in 63. With just superclass and side, pooled loss was 11.41% lower than uniform. This simpler control beat the regional model in EPA_L, EPA_R, SIP_L, SIP_R.
+
+<!-- page -->
+
+# How the transfer test was kept separate
+
+## Define the common territory
+
+I used the [MaleCNS v1.0 download](https://male-cns.janelia.org/download/) [11], specifically the minconf 0.5 body annotations and traced-only synaptic partners. I matched 63 of 79 FlyWire neuropil labels to primary_post, changing only side punctuation. I excluded the ventral nerve cord, nerves, unspecified areas and structures with differing names or subdivisions, including the mushroom body. FlyWire assigns regions by presynaptic location [1]. MaleCNS supplies the postsynaptic label. Matching names approximate the same territory, but contacts near a border can switch labels. Detection and tracing also differ.
+
+I retained 144,172 traced male neurons in brain-associated superclasses, including ascending and descending neurons, whether or not they had a connection in the panel. For each region or union R, I summed contacts for each ordered pair with both endpoints eligible, excluding self-connections. The male source had 124,025,046 contacts, of which 334 were self-contacts within the selected panel and population. The female union had 14,529,799 pairs and 52,417,095 synapses. The manifest results/transfer_data.json records the exact crosswalk, exclusions, schemas and hashes.
+
+## Freeze on the female
+
+The fitter reads full-brain degrees and memberships from the female archives. For each R, it counts distinct female pairs mR, the pairs eR(a,b) in each block, and a histogram of positive weights in R. Dominant regions stay fixed at their full-brain values. No male counts, degrees, preferred regions or outcomes enter the fit. The frozen file is hashed before the male data are read and checked again after preparation.
+
+For female donor neurons i,j, let x = out-degree(i)+1, y = in-degree(j)+1, and A, B be their respective group sums of these adjusted degrees. Use the full female graph size m and neuron count n. The uniform rate is mR/n². The degree rate is D = mR xy/(m+n)². The grouped rate is **0.05 D + 0.95 eR(a,b) xy/(AB)**. The coarse control uses 5% uniform plus 95% of the female superclass-by-side block count divided by the product of its group sizes.
+
+## Project without refitting
+
+I matched each single male flywireType to all female neurons with the same primary_type and side (somaSide, then rootSide). This covered 133,003 neurons (92.25%) in 14,015 sets. Even projected degrees use these matches. Rare types retain their pooled female model assignments. The coarse control uses superclass and side alone, covering 143,742 neurons. Missing matches at either end give the uniform rate.
+
+I averaged rates over independent donor draws with replacement, then applied 1 − exp(−rate). Sparse block sums over donor frequencies, less the male diagonal, give the cost of all absences before correcting observed pairs. Weight smoothing uses the same formula as in the female folds, with mR training pairs. The full female fit needs no fold correction. An exhaustive small example checks the scores and a change to the male edges leaves the summed rates unchanged.
+
+<!-- page -->
+
 # How the files were encoded
 
 ## Data and target
@@ -122,7 +183,9 @@ Most of the genome has nothing to do with wiring. The fitted degrees, membership
 
 Schlegel and colleagues discuss lossy compression by cell type [2]. Shuvaev and colleagues study a genomic bottleneck in artificial networks [6]. Here exact decoding keeps weak edges that thresholded graph studies often omit [1, 3]. Some are uncertain. Missed synapses, false detections, individual variation and unmodelled structure can all contribute to the residual.
 
-Following the description-length approach to block models [4], a better fit has to pay for its parameters. The result depends on the chosen codes, type pooling and common weight model. Geometry, motifs and group-specific weight distributions might improve it. The test compared the same candidates on a single brain, with no independent final cohort. No male CNS transfer or developmental mechanism was tested.
+Following the description-length approach to block models [4], a better fit has to pay for its parameters. The result depends on the chosen codes, type pooling and common weight model. Geometry, motifs and group-specific weight distributions might improve it. One specimen per sex cannot separate sex, individual variation and differences in reconstruction. The two prediction tests have different targets and baselines. Their percentage gains cannot measure a sex effect.
+
+**Annotation dependence.** The MaleCNS authors used connectivity alongside morphology to align cell types [11]. The main test therefore measures transfer conditional on published correspondence. The coarse control avoids fine type matching but still assumes curated annotations. Neither establishes a developmental mechanism.
 
 ## References and data credit
 
@@ -146,4 +209,8 @@ Following the description-length approach to block models [4], a better fit has 
 
 [10] Eckstein, Bates et al. (2024). [Neurotransmitter classification from electron microscopy images at synaptic sites in Drosophila melanogaster](https://doi.org/10.1016/j.cell.2024.03.016). Cell.
 
+[11] Berg, Beckett et al. (2026). [Sexual dimorphism in the complete Drosophila male central nervous system connectome](https://doi.org/10.1016/j.cell.2026.08.015). Cell.
+
 FlyWire Consortium and contributors. [Public data and credit policy](https://home.flywire.ai/guidelines), CC BY-NC 4.0. Transformations include aggregation, coding and annotation grouping.
+
+[MaleCNS](https://male-cns.janelia.org/download/), FlyEM (HHMI Janelia), University of Cambridge, MRC Laboratory of Molecular Biology and Google Research, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). This study selected regions, mapped labels and aggregated synaptic partners.

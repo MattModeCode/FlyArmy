@@ -72,14 +72,17 @@ def main():
     start = time.monotonic()
     A.mkdir(exist_ok=True, parents=True)
     R.mkdir(exist_ok=True)
-    for target in ['predict', 'codec']:
+    for target in ['predict', 'codec', 'transfer_fit', 'transfer_score']:
         run(os.getenv('CXX','c++'), '-O3', '-std=c++17', '-Wall', '-Wextra',
             target+'.cpp', '-o', W/target)
-    run(PYTHON, 'tests.py')
+    run(PYTHON, '-m', 'unittest', 'tests', 'test_transfer')
     run(PYTHON, 'prepare.py')
     run(CODEC, 'encode', W/'nodes.tsv', W/'rows.tsv', W/'names.tsv', A, output=W/'bits.csv')
     verify()
     run(W/'predict', W/'nodes.tsv', W/'rows.tsv', output=R/'heldout.csv')
+    run(PYTHON, 'transfer.py')
+    run(W/'transfer_score', W/'frozen.tsv', W/'male-tags.tsv', W/'male-rows.tsv',
+        output=R/'transfer_raw.csv')
     run(PYTHON, 'report.py')
     # ru_maxrss is in bytes on macOS and KiB on Linux. Serial analysis
     # processes. This measures the largest child, not aggregate machine RAM.

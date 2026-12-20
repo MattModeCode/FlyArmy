@@ -1,0 +1,677 @@
+{
+  "frozen_sha256": "938a5a90ac51487bff0de82fa4518ad1e7875d8ee5fe937d46a48da5d36fd8ac",
+  "female_regions": 79,
+  "layers": [
+    {
+      "layer": 0,
+      "region": "All shared",
+      "male_region": "",
+      "family": 0,
+      "female_pairs": 14529799,
+      "female_synapses": 52417095
+    },
+    {
+      "layer": 1,
+      "region": "Optic",
+      "male_region": "",
+      "family": 1,
+      "female_pairs": 8757188,
+      "female_synapses": 27761365
+    },
+    {
+      "layer": 2,
+      "region": "Other brain",
+      "male_region": "",
+      "family": 2,
+      "female_pairs": 5789093,
+      "female_synapses": 24655730
+    },
+    {
+      "layer": 3,
+      "region": "AL_L",
+      "male_region": "AL(L)",
+      "family": 2,
+      "female_pairs": 140046,
+      "female_synapses": 760542
+    },
+    {
+      "layer": 4,
+      "region": "AL_R",
+      "male_region": "AL(R)",
+      "family": 2,
+      "female_pairs": 140612,
+      "female_synapses": 727451
+    },
+    {
+      "layer": 5,
+      "region": "AME_L",
+      "male_region": "AME(L)",
+      "family": 1,
+      "female_pairs": 3942,
+      "female_synapses": 11001
+    },
+    {
+      "layer": 6,
+      "region": "AME_R",
+      "male_region": "AME(R)",
+      "family": 1,
+      "female_pairs": 3881,
+      "female_synapses": 12524
+    },
+    {
+      "layer": 7,
+      "region": "AOTU_L",
+      "male_region": "AOTU(L)",
+      "family": 2,
+      "female_pairs": 46924,
+      "female_synapses": 182479
+    },
+    {
+      "layer": 8,
+      "region": "AOTU_R",
+      "male_region": "AOTU(R)",
+      "family": 2,
+      "female_pairs": 51272,
+      "female_synapses": 215603
+    },
+    {
+      "layer": 9,
+      "region": "ATL_L",
+      "male_region": "ATL(L)",
+      "family": 2,
+      "female_pairs": 16961,
+      "female_synapses": 37726
+    },
+    {
+      "layer": 10,
+      "region": "ATL_R",
+      "male_region": "ATL(R)",
+      "family": 2,
+      "female_pairs": 15034,
+      "female_synapses": 33747
+    },
+    {
+      "layer": 11,
+      "region": "AVLP_L",
+      "male_region": "AVLP(L)",
+      "family": 2,
+      "female_pairs": 368725,
+      "female_synapses": 1510021
+    },
+    {
+      "layer": 12,
+      "region": "AVLP_R",
+      "male_region": "AVLP(R)",
+      "family": 2,
+      "female_pairs": 452236,
+      "female_synapses": 2000857
+    },
+    {
+      "layer": 13,
+      "region": "BU_L",
+      "male_region": "BU(L)",
+      "family": 2,
+      "female_pairs": 1346,
+      "female_synapses": 4097
+    },
+    {
+      "layer": 14,
+      "region": "BU_R",
+      "male_region": "BU(R)",
+      "family": 2,
+      "female_pairs": 1989,
+      "female_synapses": 10029
+    },
+    {
+      "layer": 15,
+      "region": "CAN_L",
+      "male_region": "CAN(L)",
+      "family": 2,
+      "female_pairs": 5303,
+      "female_synapses": 13368
+    },
+    {
+      "layer": 16,
+      "region": "CAN_R",
+      "male_region": "CAN(R)",
+      "family": 2,
+      "female_pairs": 6774,
+      "female_synapses": 15540
+    },
+    {
+      "layer": 17,
+      "region": "CRE_L",
+      "male_region": "CRE(L)",
+      "family": 2,
+      "female_pairs": 132535,
+      "female_synapses": 322237
+    },
+    {
+      "layer": 18,
+      "region": "CRE_R",
+      "male_region": "CRE(R)",
+      "family": 2,
+      "female_pairs": 133999,
+      "female_synapses": 342435
+    },
+    {
+      "layer": 19,
+      "region": "EB",
+      "male_region": "EB",
+      "family": 2,
+      "female_pairs": 45030,
+      "female_synapses": 282714
+    },
+    {
+      "layer": 20,
+      "region": "EPA_L",
+      "male_region": "EPA(L)",
+      "family": 2,
+      "female_pairs": 24044,
+      "female_synapses": 58224
+    },
+    {
+      "layer": 21,
+      "region": "EPA_R",
+      "male_region": "EPA(R)",
+      "family": 2,
+      "female_pairs": 19048,
+      "female_synapses": 47698
+    },
+    {
+      "layer": 22,
+      "region": "FB",
+      "male_region": "FB",
+      "family": 2,
+      "female_pairs": 226311,
+      "female_synapses": 897766
+    },
+    {
+      "layer": 23,
+      "region": "FLA_L",
+      "male_region": "FLA(L)",
+      "family": 2,
+      "female_pairs": 35957,
+      "female_synapses": 99577
+    },
+    {
+      "layer": 24,
+      "region": "FLA_R",
+      "male_region": "FLA(R)",
+      "family": 2,
+      "female_pairs": 43385,
+      "female_synapses": 129153
+    },
+    {
+      "layer": 25,
+      "region": "GNG",
+      "male_region": "GNG",
+      "family": 2,
+      "female_pairs": 544508,
+      "female_synapses": 2713213
+    },
+    {
+      "layer": 26,
+      "region": "GOR_L",
+      "male_region": "GOR(L)",
+      "family": 2,
+      "female_pairs": 30605,
+      "female_synapses": 76258
+    },
+    {
+      "layer": 27,
+      "region": "GOR_R",
+      "male_region": "GOR(R)",
+      "family": 2,
+      "female_pairs": 30751,
+      "female_synapses": 76880
+    },
+    {
+      "layer": 28,
+      "region": "ICL_L",
+      "male_region": "ICL(L)",
+      "family": 2,
+      "female_pairs": 122152,
+      "female_synapses": 327927
+    },
+    {
+      "layer": 29,
+      "region": "ICL_R",
+      "male_region": "ICL(R)",
+      "family": 2,
+      "female_pairs": 130593,
+      "female_synapses": 360940
+    },
+    {
+      "layer": 30,
+      "region": "IPS_L",
+      "male_region": "IPS(L)",
+      "family": 2,
+      "female_pairs": 126502,
+      "female_synapses": 500696
+    },
+    {
+      "layer": 31,
+      "region": "IPS_R",
+      "male_region": "IPS(R)",
+      "family": 2,
+      "female_pairs": 119387,
+      "female_synapses": 480261
+    },
+    {
+      "layer": 32,
+      "region": "LAL_L",
+      "male_region": "LAL(L)",
+      "family": 2,
+      "female_pairs": 90474,
+      "female_synapses": 432296
+    },
+    {
+      "layer": 33,
+      "region": "LAL_R",
+      "male_region": "LAL(R)",
+      "family": 2,
+      "female_pairs": 85096,
+      "female_synapses": 437642
+    },
+    {
+      "layer": 34,
+      "region": "LA_L",
+      "male_region": "LA(L)",
+      "family": 1,
+      "female_pairs": 39574,
+      "female_synapses": 169170
+    },
+    {
+      "layer": 35,
+      "region": "LA_R",
+      "male_region": "LA(R)",
+      "family": 1,
+      "female_pairs": 70833,
+      "female_synapses": 273732
+    },
+    {
+      "layer": 36,
+      "region": "LH_L",
+      "male_region": "LH(L)",
+      "family": 2,
+      "female_pairs": 199215,
+      "female_synapses": 602473
+    },
+    {
+      "layer": 37,
+      "region": "LH_R",
+      "male_region": "LH(R)",
+      "family": 2,
+      "female_pairs": 216557,
+      "female_synapses": 664653
+    },
+    {
+      "layer": 38,
+      "region": "LOP_L",
+      "male_region": "LOP(L)",
+      "family": 1,
+      "female_pairs": 447405,
+      "female_synapses": 1189689
+    },
+    {
+      "layer": 39,
+      "region": "LOP_R",
+      "male_region": "LOP(R)",
+      "family": 1,
+      "female_pairs": 613882,
+      "female_synapses": 1901109
+    },
+    {
+      "layer": 40,
+      "region": "LO_L",
+      "male_region": "LO(L)",
+      "family": 1,
+      "female_pairs": 1380744,
+      "female_synapses": 3792886
+    },
+    {
+      "layer": 41,
+      "region": "LO_R",
+      "male_region": "LO(R)",
+      "family": 1,
+      "female_pairs": 1375872,
+      "female_synapses": 3877311
+    },
+    {
+      "layer": 42,
+      "region": "ME_L",
+      "male_region": "ME(L)",
+      "family": 1,
+      "female_pairs": 2426813,
+      "female_synapses": 7712403
+    },
+    {
+      "layer": 43,
+      "region": "ME_R",
+      "male_region": "ME(R)",
+      "family": 1,
+      "female_pairs": 2598890,
+      "female_synapses": 8821540
+    },
+    {
+      "layer": 44,
+      "region": "NO",
+      "male_region": "NO",
+      "family": 2,
+      "female_pairs": 21576,
+      "female_synapses": 103904
+    },
+    {
+      "layer": 45,
+      "region": "PB",
+      "male_region": "PB",
+      "family": 2,
+      "female_pairs": 15261,
+      "female_synapses": 63306
+    },
+    {
+      "layer": 46,
+      "region": "PLP_L",
+      "male_region": "PLP(L)",
+      "family": 2,
+      "female_pairs": 252745,
+      "female_synapses": 746323
+    },
+    {
+      "layer": 47,
+      "region": "PLP_R",
+      "male_region": "PLP(R)",
+      "family": 2,
+      "female_pairs": 228302,
+      "female_synapses": 664786
+    },
+    {
+      "layer": 48,
+      "region": "PRW",
+      "male_region": "PRW",
+      "family": 2,
+      "female_pairs": 86874,
+      "female_synapses": 352333
+    },
+    {
+      "layer": 49,
+      "region": "PVLP_L",
+      "male_region": "PVLP(L)",
+      "family": 2,
+      "female_pairs": 270866,
+      "female_synapses": 895615
+    },
+    {
+      "layer": 50,
+      "region": "PVLP_R",
+      "male_region": "PVLP(R)",
+      "family": 2,
+      "female_pairs": 218402,
+      "female_synapses": 704599
+    },
+    {
+      "layer": 51,
+      "region": "SAD",
+      "male_region": "SAD",
+      "family": 2,
+      "female_pairs": 171786,
+      "female_synapses": 527408
+    },
+    {
+      "layer": 52,
+      "region": "SCL_L",
+      "male_region": "SCL(L)",
+      "family": 2,
+      "female_pairs": 110570,
+      "female_synapses": 245157
+    },
+    {
+      "layer": 53,
+      "region": "SCL_R",
+      "male_region": "SCL(R)",
+      "family": 2,
+      "female_pairs": 123841,
+      "female_synapses": 280743
+    },
+    {
+      "layer": 54,
+      "region": "SIP_L",
+      "male_region": "SIP(L)",
+      "family": 2,
+      "female_pairs": 89219,
+      "female_synapses": 197040
+    },
+    {
+      "layer": 55,
+      "region": "SIP_R",
+      "male_region": "SIP(R)",
+      "family": 2,
+      "female_pairs": 92175,
+      "female_synapses": 229288
+    },
+    {
+      "layer": 56,
+      "region": "SLP_L",
+      "male_region": "SLP(L)",
+      "family": 2,
+      "female_pairs": 250796,
+      "female_synapses": 544953
+    },
+    {
+      "layer": 57,
+      "region": "SLP_R",
+      "male_region": "SLP(R)",
+      "family": 2,
+      "female_pairs": 296717,
+      "female_synapses": 723028
+    },
+    {
+      "layer": 58,
+      "region": "SMP_L",
+      "male_region": "SMP(L)",
+      "family": 2,
+      "female_pairs": 288021,
+      "female_synapses": 816580
+    },
+    {
+      "layer": 59,
+      "region": "SMP_R",
+      "male_region": "SMP(R)",
+      "family": 2,
+      "female_pairs": 305052,
+      "female_synapses": 898333
+    },
+    {
+      "layer": 60,
+      "region": "SPS_L",
+      "male_region": "SPS(L)",
+      "family": 2,
+      "female_pairs": 158658,
+      "female_synapses": 569251
+    },
+    {
+      "layer": 61,
+      "region": "SPS_R",
+      "male_region": "SPS(R)",
+      "family": 2,
+      "female_pairs": 197289,
+      "female_synapses": 731877
+    },
+    {
+      "layer": 62,
+      "region": "VES_L",
+      "male_region": "VES(L)",
+      "family": 2,
+      "female_pairs": 65694,
+      "female_synapses": 263765
+    },
+    {
+      "layer": 63,
+      "region": "VES_R",
+      "male_region": "VES(R)",
+      "family": 2,
+      "female_pairs": 66708,
+      "female_synapses": 282167
+    },
+    {
+      "layer": 64,
+      "region": "WED_L",
+      "male_region": "WED(L)",
+      "family": 2,
+      "female_pairs": 61304,
+      "female_synapses": 196091
+    },
+    {
+      "layer": 65,
+      "region": "WED_R",
+      "male_region": "WED(R)",
+      "family": 2,
+      "female_pairs": 78387,
+      "female_synapses": 254680
+    }
+  ],
+  "excluded_female_regions": [
+    "AMMC_L",
+    "AMMC_R",
+    "GA_L",
+    "GA_R",
+    "IB_L",
+    "IB_R",
+    "MB_CA_L",
+    "MB_CA_R",
+    "MB_ML_L",
+    "MB_ML_R",
+    "MB_PED_L",
+    "MB_PED_R",
+    "MB_VL_L",
+    "MB_VL_R",
+    "OCG",
+    "UNASGD"
+  ],
+  "male_annotation_rows": 211577,
+  "male_nodes": 144172,
+  "male_fine": 133003,
+  "male_coarse": 143742,
+  "donor_sets": 14015,
+  "superclasses": {
+    "cb_intrinsic": "central",
+    "ol_intrinsic": "optic",
+    "visual_projection": "visual_projection",
+    "visual_centrifugal": "visual_centrifugal",
+    "cb_sensory": "sensory",
+    "ol_sensory": "sensory",
+    "cb_motor": "motor",
+    "cb_endocrine": "endocrine",
+    "ascending_neuron": "ascending",
+    "descending_neuron": "descending",
+    "sensory_ascending": "sensory_ascending"
+  },
+  "sources": {
+    "male-nodes.feather": {
+      "url": "https://storage.googleapis.com/flyem-male-cns/v1.0/connectome-data/flat-connectome/body-annotations-male-cns-v1.0-minconf-0.5.feather?generation=1780494878811468",
+      "sha256": "2177e246113e4cfbf1e7772ec37c6da1955ff22e8063d0b1f833101f99a9a3b2",
+      "bytes": 14483314,
+      "used_schema": "bodyId: int64\nstatus: string\nsuperclass: string\nsomaSide: string\nrootSide: string\nflywireType: string"
+    },
+    "male-partners.feather": {
+      "url": "https://storage.googleapis.com/flyem-male-cns/v1.0/connectome-data/flat-connectome/syn-partners-male-cns-v1.0-minconf-0.5-traced-only.feather?generation=1780494912394119",
+      "sha256": "3db100d3b4c7cfdc9b34506b3eb8b5ead2d9760b38952e5656285bb362327efc",
+      "bytes": 2965367002,
+      "used_schema": "body_pre: int64\nbody_post: int64\nprimary_post: dictionary<values=string, indices=int16, ordered=1>"
+    }
+  },
+  "excluded_male_regions": [
+    "<unspecified>",
+    "AB(L)",
+    "AB(R)",
+    "ADMN(L)",
+    "ADMN(R)",
+    "ANm",
+    "AbN1(L)",
+    "AbN1(R)",
+    "AbN2(L)",
+    "AbN2(R)",
+    "AbN3(L)",
+    "AbN3(R)",
+    "AbN4(L)",
+    "AbN4(R)",
+    "AbNT(L)",
+    "AbNT(R)",
+    "CA(L)",
+    "CA(R)",
+    "CRN",
+    "CV-unspecified",
+    "CentralBrain-unspecified",
+    "CvN(L)",
+    "CvN(R)",
+    "DMetaN(L)",
+    "DMetaN(R)",
+    "DProN(L)",
+    "DProN(R)",
+    "HTct(UTct-T3)(L)",
+    "HTct(UTct-T3)(R)",
+    "IB",
+    "IntTct",
+    "LTct",
+    "LegNp(T1)(L)",
+    "LegNp(T1)(R)",
+    "LegNp(T2)(L)",
+    "LegNp(T2)(R)",
+    "LegNp(T3)(L)",
+    "LegNp(T3)(R)",
+    "MesoAN(L)",
+    "MesoAN(R)",
+    "MesoLN(L)",
+    "MesoLN(R)",
+    "MetaLN(L)",
+    "MetaLN(R)",
+    "NTct(UTct-T1)(L)",
+    "NTct(UTct-T1)(R)",
+    "Optic-unspecified(L)",
+    "Optic-unspecified(R)",
+    "Ov(L)",
+    "Ov(R)",
+    "PDMN(L)",
+    "PDMN(R)",
+    "PED(L)",
+    "PED(R)",
+    "PrN(L)",
+    "PrN(R)",
+    "ProAN(L)",
+    "ProAN(R)",
+    "ProCN(L)",
+    "ProCN(R)",
+    "ProLN(L)",
+    "ProLN(R)",
+    "VNC-unspecified",
+    "VProN(L)",
+    "VProN(R)",
+    "WTct(UTct-T2)(L)",
+    "WTct(UTct-T2)(R)",
+    "a'L(L)",
+    "a'L(R)",
+    "aL(L)",
+    "aL(R)",
+    "b'L(L)",
+    "b'L(R)",
+    "bL(L)",
+    "bL(R)",
+    "gL(L)",
+    "gL(R)",
+    "mVAC(T1)(L)",
+    "mVAC(T1)(R)",
+    "mVAC(T2)(L)",
+    "mVAC(T2)(R)",
+    "mVAC(T3)(L)",
+    "mVAC(T3)(R)"
+  ],
+  "male_raw_contacts": 124025046,
+  "male_self_contacts": 334,
+  "male_rows": 22442795,
+  "male_synapses": 93882741,
+  "target_sha256": {
+    "male-tags.tsv": "cce3b44fff4200322aa2b7ab8a849a17890e9d415f4b0a9b8b92efbac54eb2d1",
+    "male-rows.tsv": "27db87a19dff2f5595226aa2bacc4ac01675641572346268906d5f00f4034605"
+  }
+}

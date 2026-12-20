@@ -3,9 +3,10 @@ import json
 from pathlib import Path
 
 SOURCES = ['reproduce.sh', 'requirements.txt', 'sources.tsv', 'pipeline.py',
-           'prepare.py', 'graph.hpp', 'coding.hpp', 'topology.hpp', 'codec.cpp',
+           'prepare.py', 'graph.hpp', 'coding.hpp', 'topology.hpp', 'archive.hpp', 'codec.cpp',
            'predict.cpp', 'tests.py', 'report.py', 'typeset.py', 'paper.template.md',
-           'summary.template.md']
+           'summary.template.md', 'male-sources.tsv', 'transfer.py', 'transfer_fit.cpp',
+           'transfer_score.cpp', 'test_transfer.py', 'transfer_report.py','transfer-plan.md']
 
 
 def pack():
@@ -18,12 +19,13 @@ def pack():
             cell.update(execution_count=None, outputs=[])
         cells.append(cell)
 
-    add('markdown', '''# Lossless coding of the FlyWire adult female connectome
+    add('markdown', '''# FlyWire compression and transfer to the male CNS
 Choose **Run all** in a fresh Colab runtime. CPU is sufficient on a GPU instance.
 The notebook creates a separate directory, installs local packages and downloads the pinned
-public FlyWire v783 and UCSC dm6 files. No repository login, Drive mount or external
+public FlyWire v783, MaleCNS v1.0 and UCSC dm6 files. No repository login, Drive mount or external
 data upload is needed. See the final cell for output paths. FlyWire data are
-[CC BY-NC 4.0](https://home.flywire.ai/guidelines). The paper includes credits and limitations.''')
+[CC BY-NC 4.0](https://home.flywire.ai/guidelines). The [Janelia MaleCNS](https://male-cns.janelia.org/download/) data are CC BY.
+The paper includes credits and limitations.''')
     add('code', '''from pathlib import Path
 import subprocess
 import tempfile
