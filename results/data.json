@@ -1,0 +1,96 @@
+{
+  "nodes": 139255,
+  "types": 8772,
+  "missing_type": 928,
+  "missing_side": 30,
+  "class_levels": 30,
+  "regional_rows": 16847997,
+  "synapses": 54492922,
+  "regions": 79,
+  "transmitters": 6,
+  "loops": 0,
+  "invalid": 0,
+  "retained_types": 496,
+  "retained_neurons": 109712,
+  "pairs": 15091983,
+  "singles": 7496016,
+  "strong": 2700513,
+  "max_weight": 2405,
+  "multiregion": 1272406,
+  "sources": 138005,
+  "targets": 137090,
+  "sequences": 1870,
+  "assembly_bp": 143726002,
+  "mt_bp": 19524,
+  "capacity_bits": 287452004,
+  "files": {
+    "neurons.csv.gz": {
+      "url": "https://storage.googleapis.com/flywire-data/codex/data/fafb/783/neurons.csv.gz?generation=1733428446832038",
+      "sha256": "6a6b3759e635f0f35a677d169052362131ec61d95f55919298b55c43fce4e719",
+      "bytes": 1679884,
+      "schema": {
+        "root_id": "BIGINT",
+        "group": "VARCHAR",
+        "nt_type": "VARCHAR",
+        "nt_type_score": "DOUBLE",
+        "da_avg": "DOUBLE",
+        "ser_avg": "DOUBLE",
+        "gaba_avg": "DOUBLE",
+        "glut_avg": "DOUBLE",
+        "ach_avg": "DOUBLE",
+        "oct_avg": "DOUBLE"
+      },
+      "rows": 139255
+    },
+    "classification.csv.gz": {
+      "url": "https://storage.googleapis.com/flywire-data/codex/data/fafb/783/classification.csv.gz?generation=1771945205700934",
+      "sha256": "e946b552f4056dfc977707be0674609832c3f64332a22d69dc0d9615e7aae663",
+      "bytes": 934402,
+      "schema": {
+        "root_id": "BIGINT",
+        "flow": "VARCHAR",
+        "super_class": "VARCHAR",
+        "class": "VARCHAR",
+        "sub_class": "VARCHAR",
+        "hemilineage": "VARCHAR",
+        "side": "VARCHAR",
+        "nerve": "VARCHAR"
+      },
+      "rows": 139255
+    },
+    "consolidated_cell_types.csv.gz": {
+      "url": "https://storage.googleapis.com/flywire-data/codex/data/fafb/783/consolidated_cell_types.csv.gz?generation=1771945190208855",
+      "sha256": "8aba246d71dc40361677493629972ce3883048c3d02010adc42bda22962a1a2d",
+      "bytes": 901707,
+      "schema": {
+        "root_id": "BIGINT",
+        "primary_type": "VARCHAR",
+        "additional_type(s)": "VARCHAR"
+      },
+      "rows": 138327
+    },
+    "connections_no_threshold.csv.gz": {
+      "url": "https://storage.googleapis.com/flywire-data/codex/data/fafb/783/connections_no_threshold.csv.gz?generation=1733428417714928",
+      "sha256": "e40e028b47f9bfc9b6b5a8da534be307eaded1f716b9a39e2c4a586c9f7fc67e",
+      "bytes": 212093967,
+      "schema": {
+        "pre_root_id": "BIGINT",
+        "post_root_id": "BIGINT",
+        "neuropil": "VARCHAR",
+        "syn_count": "BIGINT",
+        "nt_type": "VARCHAR"
+      },
+      "rows": 16847997
+    },
+    "dm6.chrom.sizes": {
+      "url": "https://hgdownload.soe.ucsc.edu/goldenPath/dm6/bigZips/dm6.chrom.sizes",
+      "sha256": "6b390aa891d6530f5d824fcbedb07010c214987a1d6445312a60bb17d4717248",
+      "bytes": 45055
+    }
+  },
+  "canonical_sha256": {
+    "ids": "5d1bf25beef1d634304dd98b463c4938058978565f7136c08134c5a490ed9be3",
+    "pairs": "c11cf25d835bbdeef24d36a607450313577b9104383aef4a7a11b94688337384",
+    "original": "c62d2608ecfd2269af4bc4dc33aa1ad77f31282abf8a535b3a242b20cb11b835"
+  }
+}
