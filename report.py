@@ -145,6 +145,8 @@ def publish(rows):
              'new_rules':best['rule_bits']-base['rule_bits']}
     stats.update({k:int(archive[k]) for k in ['topology_bits','weight_bits','label_bits','block_bits',
                  'id_bits','header_bits','degree_bits','histogram_bits','source_groups','target_groups','occupied_blocks']})
+    from transfer_report import transfer_results
+    stats.update(transfer_results(panel,save,(ink,pale,teal,ochre,slate)))
     for name in ('paper','summary'):
         body = Path(name+'.template.md').read_text().format(**stats)
         (R/(name+'.md')).write_text(body)

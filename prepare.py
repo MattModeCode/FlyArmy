@@ -13,6 +13,18 @@ def digest(path):
         return hashlib.file_digest(f, 'sha256').hexdigest()
 
 
+def fetch(url,path,expected):
+    if not path.exists():
+        tmp = path.with_suffix('.part')
+        subprocess.run(['curl', '--fail', '--silent', '--show-error', '--location',
+                        '--retry', '4', '-o', str(tmp), url], check=True)
+        if digest(tmp) != expected:
+            raise ValueError(f'download hash mismatch: {path}')
+        tmp.replace(path)
+    if digest(path) != expected:
+        raise ValueError(f'cached file differs from pin: {path}')
+
+
 def prepare():
     import duckdb
     for directory in ['data', 'work', 'results']:
@@ -21,15 +33,7 @@ def prepare():
     for name, generation, expected in csv.reader(Path('sources.tsv').read_text().splitlines(), delimiter='\t'):
         url = UCSC+name if generation == '-' else f'{CODEX}{name}?generation={generation}'
         path = Path('data') / name
-        if not path.exists():
-            tmp = path.with_suffix('.part')
-            subprocess.run(['curl', '--fail', '--silent', '--show-error', '--location',
-                            '--retry', '4', '-o', str(tmp), url], check=True)
-            if digest(tmp) != expected:
-                raise ValueError(f'download hash mismatch: {name}')
-            tmp.replace(path)
-        if digest(path) != expected:
-            raise ValueError(f'cached file differs from pin: {path}')
+        fetch(url,path,expected)
         sources[name] = dict(url=url, sha256=expected, bytes=path.stat().st_size)
 
     db = duckdb.connect(config={'threads': 2, 'memory_limit': '3GB', 'temp_directory': 'work/spill'})

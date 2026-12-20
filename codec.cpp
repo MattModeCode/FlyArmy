@@ -1,25 +1,10 @@
-#include "topology.hpp"
+#include "archive.hpp"
 #include <iostream>
 #include <cmath>
 #include <iomanip>
 #include <sstream>
 
 namespace fly {
-using std::string;
-const U32 magic=0x31594c46; // FLY1
-enum Frame { IDS, DEGREES, LABELS, BLOCKS, HIST, TOPOLOGY, WEIGHTS, END };
-
-Bytes load(const string& file) {
-    std::ifstream f(file,std::ios::binary|std::ios::ate);
-    auto len=f.tellg();
-    check(len>=0 && len<(1ll<<31), "invalid file size");
-    Bytes data(len);
-    f.seekg(0);
-    f.read(reinterpret_cast<char*>(data.data()),len);
-    check(bool(f),"read failed");
-    return data;
-}
-
 // Check the achieved topology cost against the ideal count-only
 // negative log probability of this graph under the two-stage urn model.
 double ideal(const Model& model) {

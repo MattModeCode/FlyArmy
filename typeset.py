@@ -1,4 +1,4 @@
-"""Lay out the study's six Markdown sections and check the resulting PDF."""
+"""Lay out the study's Markdown sections and check the resulting PDF."""
 from pathlib import Path
 import re
 from html import escape
@@ -29,19 +29,20 @@ def table(c, y, block, scale):
     del rows[1]
     pitch=20.5*scale
     stops=[MARGIN+6, MARGIN+255, MARGIN+343, MARGIN+430, WIDTH-MARGIN-6]
+    highlight=1 if rows[0][0]=='Male panel' else 5
     for i,row in enumerate(rows):
         y -= pitch
         if not c:
             continue
-        if i in (0,5):
+        if i in (0,highlight):
             c.setFillColor(INK if i==0 else HexColor('#E1F2ED'))
             c.rect(MARGIN,y,COLUMN,pitch,fill=1,stroke=0)
         elif i in (6,9):
             c.setStrokeColor(RULE)
             c.line(MARGIN,y+pitch,WIDTH-MARGIN,y+pitch)
         for j,cell in enumerate(row):
-            text(c,stops[j],y+.31*pitch,cell,'SansB' if i in (0,5) else 'Sans',
-                 10*scale, HexColor('#FFFFFF') if not i else TEAL if i==5 else INK, j>0)
+            text(c,stops[j],y+.31*pitch,cell,'SansB' if i in (0,highlight) else 'Sans',
+                 10*scale, HexColor('#FFFFFF') if not i else TEAL if i==highlight else INK, j>0)
     return y-7
 
 
@@ -54,7 +55,7 @@ def layout(c, section, number, scale):
         if block.startswith('!['):
             image_path=Path('results') / block.split('](')[1][:-1]
             w=COLUMN*min(1,scale)
-            h=.425*w
+            h=(.525 if image_path.name=='regions.png' else .425)*w
             y-=h
             if c:
                 c.drawImage(str(image_path),(WIDTH-w)/2,y,w,h)
@@ -106,15 +107,15 @@ def render(source,total):
             raise ValueError(f'section {number} overflows the page')
         c.bookmarkPage(str(number))
         c.addOutlineEntry(title,str(number))
-        text(c,MARGIN,HEIGHT-35,'FlyWire   /   FAFB v783','SansB',9,TEAL)
-        text(c,WIDTH-MARGIN,HEIGHT-35,'Lossless connectome coding','Sans',9,MUTED,True)
+        text(c,MARGIN,HEIGHT-35,'FlyWire v783   /   MaleCNS v1.0','SansB',9,TEAL)
+        text(c,WIDTH-MARGIN,HEIGHT-35,'Connectome coding and prediction','Sans',9,MUTED,True)
         c.setStrokeColor(RULE)
         c.setLineWidth(.65)
         for y in (HEIGHT-45,39):
             c.line(MARGIN,y,WIDTH-MARGIN,y)
         bottom=layout(c,section,number,scale)
         print(f'Page {number}  scale {scale:.2f}  bottom {bottom:.0f}')
-        text(c,MARGIN,24,'Adult female Drosophila melanogaster','Sans',8.5,MUTED)
+        text(c,MARGIN,24,'Adult Drosophila melanogaster','Sans',8.5,MUTED)
         text(c,WIDTH-MARGIN,24,f'{number}  /  {len(sections)}','SansB',8.5,TEAL,True)
         c.showPage()
     c.save()
