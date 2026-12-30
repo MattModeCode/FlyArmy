@@ -1,26 +1,46 @@
-# How many bits describe a fruit fly’s wiring?
+<div align="center">
+  <h1>FlyArmy</h1>
+  <p>Lossless compression and cross-brain prediction for the fruit fly connectome.</p>
+  <p>
+    <a href="output/pdf/flywire.pdf">Paper (PDF)</a> ·
+    <a href="results/paper.md">Full text</a> ·
+    <a href="results/summary.md">Summary</a> ·
+    <a href="FlyWire.ipynb">Notebook</a> ·
+    <a href="#reproduce">Reproduce</a>
+  </p>
+</div>
 
-**148,512,368 bits** was the shortest of nine tested files for FlyWire FAFB v783. It reconstructs 139,255 root IDs and the exact weights on 15,091,983 directed connections. Those weights sum to 54,492,922 synapses. The winning file uses 7,321,040 rule bits and 141,191,328 residual bits. It saves 32.61% over the uniform baseline. A shorter code could exist.
+## How many bits describe a fruit fly’s wiring?
 
-**Female to male transfer.** The female model reduced prediction loss by **27.28%** against a female uniform baseline and by **5.46%** against the model with types and side. The test covered 20,232,960 connections and all absences across 63 shared brain regions in MaleCNS v1.0. No male connectivity parameters were fitted. The transfer score assumes published cell matches, which draw on wiring evidence.
-
-[Paper (PDF)](output/pdf/flywire.pdf) · [Accessible text and figures](results/paper.md) · [Plain-language summary and résumé bullet](results/summary.md) · [Female results](results/results.csv) · [Transfer by region](results/transfer.csv)
+**148,512,368 bits** for the smallest of nine archives tested on FlyWire FAFB v783. That’s **32.61% smaller** than the uniform baseline. Each archive decodes to the same 139,255 neuron IDs and 15,091,983 directed connections, with exact weights totalling 54,492,922 synapses.
 
 ![Stacked bars showing a drop from 220.37 to 148.51 million bits as the encoder adds degrees, cell type, side and region.](results/lengths.png)
 
+| Archive | Model rules | Residual | Total |
+| :--- | ---: | ---: | ---: |
+| Uniform | 7,832 bits | 220,366,240 bits | 220,374,072 bits |
+| Degree, type, side and region | 7,321,040 bits | 141,191,328 bits | **148,512,368 bits** |
+
+The [nine measured sizes](results/archives.csv) include everything needed to reconstruct the weighted graph. The smallest file gives an upper bound. A shorter code may exist.
+
 ## Reproduce
 
-From the repository root on Linux or macOS, run
+On Linux or macOS, install Python 3.11–3.13 with pip, a C++17 compiler, Bash, curl and cmp. Allow space for 3.20 GB of inputs, temporary files, a disk sort and nine archives. The first run needs network access.
 
-```bash
+```sh
 bash reproduce.sh
 ```
 
-The script uses Python 3.11 to 3.13 with pip, a C++17 compiler, Bash, curl and cmp. It installs packages under `work/`, verifies or downloads the pinned files, compiles the C++ programs, runs tests, writes and independently decodes all nine archives, checks every ID and weighted pair, verifies the full regional supplement, scores all five female folds, freezes the female predictors, scores the male holdout and rebuilds the tables, figures, summary and paper. It stops on a hash mismatch, changed schema, invalid count or failed comparison. The first run requires network access. Keep space for the 3.20 GB of input files, a disk sort, temporary TSVs and all nine binary archives.
+The script installs dependencies under `work/`, verifies the pinned inputs and runs the tests. It decodes all nine archives independently, checks every ID and weighted pair, verifies the regional supplement and scores five female folds. It then freezes the predictors, scores the male holdout and rebuilds the [results](results/results.csv), figures and paper. A failed integrity check stops the run.
+
+<details>
+<summary>Google Colab, memory use and runtime measurements</summary>
 
 For **Google Colab**, upload [FlyWire.ipynb](FlyWire.ipynb) and choose **Run all**. It contains readable copies of the sources and runs the same command from a fresh directory. No GitHub token or Drive mount is required. All computation uses the CPU, including on a GPU runtime. DuckDB is limited to two threads and a 3 GB buffer budget. Other allocations can push process memory above that budget. The analysis uses observed pairs, occupied block counts and per-neuron region counts. Only tests on tiny graphs enumerate all pairs. The notebook and shell command were tested locally. Hosted Colab was not tested.
 
 `work/runtime.json` records elapsed analysis time and the largest child process’s resident memory on the current machine. Computation runs in serial stages. These machine-specific values exclude initial package installation. Binary archives and raw data stay local. Rebuild the notebook with `python3 colab.py` after editing the included sources.
+
+</details>
 
 ## Interpret the results
 
@@ -33,7 +53,14 @@ For **Google Colab**, upload [FlyWire.ipynb](FlyWire.ipynb) and choose **Run all
 
 ## Transfer to the male brain
 
+A model trained on the female brain reduced prediction loss by **27.28%** relative to the female uniform baseline and **5.46%** relative to the type-and-side model. The test covered 20,232,960 connections and all absent pairs across 63 shared regions in MaleCNS v1.0.
+
+The model used no fitted male connectivity parameters. The published cell matches do use wiring evidence. These scores measure prediction loss in bits, independently of archive size.
+
 ![Loss on the male brain falls from 296.85 to 215.88 million bits. Every model uses the same distribution for positive synapse counts.](results/transfer.png)
+
+<details>
+<summary>Study design, controls and regional scores</summary>
 
 The [analysis plan](transfer-plan.md) defines the primary comparison. The test covers the union of 63 matching brain labels, excluding the ventral nerve cord and regions with different naming or subdivisions. FlyWire assigns regions at the presynaptic site, while the male partner file labels the postsynaptic site. Contacts near borders can change labels. Brain-associated neurons stay eligible even when they have no connections in the panel. The [manifest](results/transfer_data.json) includes the label crosswalk, exclusions, source schemas and hashes.
 
@@ -43,6 +70,8 @@ The [analysis plan](transfer-plan.md) defines the primary comparison. The test c
 * The regional model predicted at least 13.8% too few connections. A separate exploratory check compared the female positive-weight distribution with the fixed smoothing distribution. The gain was only 0.52%. The main model comparisons therefore measure partner prediction with the cost of weights held constant.
 
 ![The regional model reduced loss across all 63 labels, with gains from 15.49% to 56.68%.](results/regions.png)
+
+</details>
 
 ## Decode independently
 
